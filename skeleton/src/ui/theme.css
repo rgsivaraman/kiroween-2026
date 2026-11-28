@@ -1,0 +1,223 @@
+/* Inkantation: ink and parchment. Contrast pairs are checked in theme.test.ts. */
+:root {
+  --parchment: #f3e9d2;
+  --parchment-deep: #e6d5b0;
+  --ink: #1f1a17;
+  --ink-soft: #4a3f35;
+  --blood: #8b1e1e;
+  --moss: #2f5d3a;
+  --ember: #7a4a00;
+  --uncertain-bg: #fbe7b5;
+  --error-bg: #f6d4cf;
+  --on-blood: #fdf6e7;
+
+  --radius: 6px;
+  --font-body: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-hand: "Segoe Print", "Bradley Hand", "Comic Neue", cursive;
+}
+
+.ink-app {
+  min-height: 100vh;
+  padding: 1rem;
+  background:
+    radial-gradient(ellipse at top left, rgba(0, 0, 0, 0.06), transparent 60%),
+    radial-gradient(ellipse at bottom right, rgba(0, 0, 0, 0.08), transparent 55%),
+    var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+.ink-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.ink-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ink-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1.1rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ink-button:hover:not(:disabled) {
+  background: var(--parchment-deep);
+}
+.ink-button--primary {
+  background: var(--blood);
+  border-color: var(--blood);
+  color: var(--on-blood);
+}
+.ink-button--primary:hover:not(:disabled) {
+  background: #6f1717;
+}
+.ink-button:disabled,
+.ink-button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.ink-button:focus-visible,
+.ink-sample:focus-visible,
+input:focus-visible + .ink-button,
+.ink-field input:focus-visible {
+  outline: 3px solid var(--moss);
+  outline-offset: 2px;
+}
+
+.ink-banner {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--blood);
+  background: var(--error-bg);
+}
+
+.ink-capture__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.ink-samples__title {
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem;
+}
+.ink-samples--emphasized {
+  padding: 0.75rem;
+  border: 2px dashed var(--moss);
+  border-radius: var(--radius);
+}
+.ink-samples__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ink-sample {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 0.4rem;
+  border: 1px solid var(--ink-soft);
+  border-radius: var(--radius);
+  background: var(--parchment-deep);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.ink-sample img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.ink-reading {
+  display: grid;
+  place-items: center;
+  gap: 1rem;
+  padding: 2rem 0;
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+}
+.ink-reading__photo {
+  max-width: min(320px, 80vw);
+  filter: sepia(0.6);
+  animation: ink-pulse 1.6s ease-in-out infinite;
+}
+@keyframes ink-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink-reading__photo {
+    animation: none;
+  }
+}
+
+.ink-correction {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 800px) {
+  .ink-correction {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+  .ink-correction__photo {
+    position: sticky;
+    top: 1rem;
+  }
+}
+.ink-correction__photo {
+  margin: 0;
+}
+.ink-correction__photo img {
+  width: 100%;
+  border: 1px solid var(--ink-soft);
+  border-radius: var(--radius);
+}
+.ink-correction__footer {
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+.ink-summary {
+  margin-top: 0;
+  font-weight: 600;
+}
+
+.ink-field {
+  border-radius: var(--radius);
+}
+.ink-field--uncertain {
+  background: var(--uncertain-bg);
+  box-shadow: 0 0 0 2px var(--ember);
+}
+.ink-field--error {
+  background: var(--error-bg);
+  box-shadow: 0 0 0 2px var(--blood);
+}
+
+.ink-issue-note {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+.ink-issue--error {
+  color: var(--blood);
+}
+.ink-issue--uncertain {
+  color: var(--ember);
+}
+.ink-issue__badge {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.ink-rejected h2 {
+  margin-top: 0;
+  font-family: var(--font-hand);
+}
